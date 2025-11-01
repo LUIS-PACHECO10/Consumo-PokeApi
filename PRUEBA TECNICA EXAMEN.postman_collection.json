@@ -1,0 +1,345 @@
+{
+	"info": {
+		"_postman_id": "8b836c99-69bc-41c9-9755-07e98c760f38",
+		"name": "PRUEBA TECNICA EXAMEN",
+		"description": "En esta colección se están manejando todas las actividades requeridas y Apis realizadas. Las cuales incluyen:\n\n- Api Items: Crud básico en memoria H2.\n    \n- Api Pokeapi: Consumo de api sobre datos personajes de pokemon .\n    \n- Api Encrypt: Cifrado de una cade de texto usando las especificaciones señaladas y el algoritmo mencionado.\n    \n- JWT: Mecanismo de autenticación.\n    \n\n1. Se dejó el Api Pokeapi (sus dos endpoints) privado para poder acceder unicamente con el token del auth.\n    \n2. Se dejaron las Apis de Items y Encrypt públicos para no demorar haciendo pruebas.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "28222159"
+	},
+	"item": [
+		{
+			"name": "Controller Items (DB H2)",
+			"item": [
+				{
+					"name": "Listar",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": ""
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/items",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"items"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Buscar por ID",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": ""
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/items/4",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"items",
+								"4"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Eliminar por ID",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": ""
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/items/2",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"items",
+								"2"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Editar por ID",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"nombre\": \"luis\",\r\n    \"descripcion\":\"persona, se eliminó al primer luis\"\r\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/items/3",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"items",
+								"3"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Filtrar por nombre",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"nombre\": \"\"\r\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/items/filter",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"items",
+								"filter"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Guardar Item",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "",
+								"value": "",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "\r\n    {\r\n        \"nombre\": \"Martin\",\r\n        \"descripcion\": \"Persona joven aprox 20 años\"\r\n    }",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/items",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"items"
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"description": "Api de Items se incluyeron los siguientes extras (endpoints) para mayor dinamismo:\n\n\\-> Buscar por ID.\n\n\\-> Eliminar por ID.\n\n\\-> Editar por ID.\n\nAdemás de los requeridos para realizar la actividad como:\n\n\\-> Guardar Item.\n\n\\-> Listar los items.\n\n\\-> Filtrar Items por nombres.\n\nRecordar que estamos trabajando con una Base de Datos en memoria (H2)."
+		},
+		{
+			"name": "Controller Pokeapi",
+			"item": [
+				{
+					"name": "consumir Ditto",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbiIsImlhdCI6MTc0ODc0MDM0OCwiZXhwIjoxNzQ4NzQzOTQ4fQ.lTEsBwGv__qXBQ6O2wmXHFpm5oe4d_WOQpvRBOS_QsA",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/poke/ditto",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"poke",
+								"ditto"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "consumir por Nombre",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbiIsImlhdCI6MTc0ODc0MjQ0MSwiZXhwIjoxNzQ4NzQ2MDQxfQ.zbfeQA0YTHwCieMsBs4p1iAwbMdWbhVQyEYmWPWDZkI",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": ""
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/poke/pikachu",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"poke",
+								"pikachu"
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"description": "Api para realizar una consulta al pokemon Ditto.\n\nExtra:\n\nSe creó un endpoint para realizar la busqueda de cualquier pokemon por nombre."
+		},
+		{
+			"name": "Controller Encrypt",
+			"item": [
+				{
+					"name": "Cifrado AES",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"texto\":\"cadena de texto de cualquier medida de longitud :D\"\r\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/cifrado",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"cifrado"
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"description": "Cifrado AES/CBC/PKCS5Padding.\n\nSe creó un Controller para realizar la actividad, mismo que espera una petición POST de una cadena de texto.\n\n  \n\\-> Se manda un texto plano en un JSON body.\n\n\\-> Se genera una clase y un Vector de Inicialización.\n\n\\-> Se cifra el texto.\n\n\\-> Se devuelve el texto cifrado con la Clave y el Vector de Inicialización, todo en Base64."
+		},
+		{
+			"name": "Controller Auth",
+			"item": [
+				{
+					"name": "login auth JWT",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"usuario\": \"admin\",\r\n  \"pwd\": \"admin123\"\r\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/auth/login",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"auth",
+								"login"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}
